@@ -15,5 +15,8 @@ export const createTodo = (title: string) =>
 
 // 삭제
 export const deleteTodo = (id: number) =>
-    axios.delete('${BASE_URL}/${id}');
+    axios.delete(`${BASE_URL}/${id}`);
 
+// 수정
+export const updateTodo = (id: number, todo: Todo) => 
+    axios.put<Todo>(`${BASE_URL}/${id}`, todo);

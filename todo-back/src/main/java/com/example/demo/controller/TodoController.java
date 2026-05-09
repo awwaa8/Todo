@@ -31,4 +31,10 @@ public class TodoController {
     public void deleteTodo(@PathVariable Long id) {
         todoService.deleteTodo(id);
     }
+
+    //수정
+    @PutMapping("/{id}")
+    public Todo updateTodo(@PathVariable Long id, @RequestBody Todo todo){
+        return todoService.updateTodo(id, todo);
+    }
 }
